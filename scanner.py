@@ -1,11 +1,16 @@
 import yfinance as yf
 
-print("Downloading Apple data...\n")
+stocks = ["AAPL", "MSFT", "NVDA", "AMZN", "META"]
 
-apple = yf.Ticker("AAPL")
+print("\n===== GPT Trader Scanner v1 =====\n")
 
-history = apple.history(period="1mo")
+for symbol in stocks:
+    ticker = yf.Ticker(symbol)
 
-print(history.tail())
+    history = ticker.history(period="5d")
 
-print("\nDone!")
+    last_close = history["Close"].iloc[-1]
+
+    print(f"{symbol}: ${last_close:.2f}")
+
+print("\nScan Complete.")
